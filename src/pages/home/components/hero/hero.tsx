@@ -2,7 +2,7 @@ import { memo, type FC } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import "swiper/swiper-bundle.css";
 import './index.css';
-import { Navigation } from 'swiper/modules';
+import { Navigation, Autoplay, Mousewheel } from 'swiper/modules';
 import { IMAGE_URL } from '../../../../shared/const';
 
 interface Props {
@@ -19,7 +19,9 @@ const Hero:FC<Props> = ({data}) => {
           <Swiper
         rewind={true}
         navigation={true}
-        modules={[Navigation]}
+        modules={[Navigation, Autoplay, Mousewheel]}
+        mousewheel={true}
+        autoplay={{delay:3000}}
         className="mySwiper"
       >
         {

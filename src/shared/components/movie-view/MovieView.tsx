@@ -10,7 +10,7 @@ const MovieView:FC<Props> = ({data}) => {
     const navigate = useNavigate()
   return (
     <div className="container mx-auto">
-        <div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-3">
+        <div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-3 text-black dark:text-white">
             {
                 data?.map((movie:any) => (
                     <div key={movie.id} className=''>

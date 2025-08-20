@@ -1,22 +1,22 @@
-import { memo, type FC } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { IMAGE_URL } from '../../../../shared/const';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { memo, type FC } from "react";
+import { useNavigate } from "react-router-dom";
+import { IMAGE_URL } from "../../../../shared/const";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 // Swiper styles
 // @ts-ignore
-import 'swiper/css';
+import "swiper/css";
 // @ts-ignore
-import 'swiper/css/navigation';
+import "swiper/css/navigation";
 // @ts-ignore
-import 'swiper/css/free-mode';
+import "swiper/css/free-mode";
 // @ts-ignore
-import 'swiper/css/pagination';
+import "swiper/css/pagination";
 
-import "./style.css"
+import "./style.css";
 
 // Swiper modules
-import { FreeMode, Pagination, Navigation } from 'swiper/modules';
+import { FreeMode, Pagination, Navigation, Autoplay, Mousewheel } from "swiper/modules";
 
 interface Props {
   data: any;
@@ -26,14 +26,16 @@ const MovieViewHome: FC<Props> = ({ data }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="container mx-auto">
+    <div className="container mx-auto pb-10">
       <Swiper
         slidesPerView={4}
         spaceBetween={20}
         freeMode={true}
         pagination={{ clickable: true }}
         navigation={true}
-        modules={[FreeMode, Pagination, Navigation]}
+        modules={[FreeMode, Pagination, Navigation, Autoplay, Mousewheel]}
+        mousewheel={true}
+        autoplay={{delay:3000}}
         className="mySwiper"
         breakpoints={{
           320: { slidesPerView: 1, spaceBetween: 10 },
@@ -45,24 +47,25 @@ const MovieViewHome: FC<Props> = ({ data }) => {
           <SwiperSlide key={item.id}>
             <div
               onClick={() => navigate(`/movie/${item.id}`)}
-              className="cursor-pointer"
+              className="cursor-pointer relative group"
             >
-              {/* Rasm bir xil o‘lchamda */}
               <img
-                className="rounded-lg w-full h-[300px] object-cover"
+                className="rounded-lg w-full h-[300px] object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
                 src={`${IMAGE_URL}${item.poster_path}`}
                 alt={item.title}
               />
-              {/* Kino nomi va reyting pastda */}
-              <div className="p-2">
+              <div
+                className="absolute bottom-0 left-0 w-full bg-black/60 p-2 rounded-b-lg 
+                  opacity-0 group-hover:opacity-100  transition-opacity  duration-500"
+              >
                 <h3
-                  className="font-bold text-lg line-clamp-1"
+                  className="font-bold text-lg text-white line-clamp-1"
                   title={item.title}
                 >
                   {item.title}
                 </h3>
-                <p>⭐ {item.vote_average}</p>
+                <p className="text-yellow-400">⭐ {item.vote_average}</p>
               </div>
             </div>
           </SwiperSlide>

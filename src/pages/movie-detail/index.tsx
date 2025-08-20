@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useMovieDetail } from './services/useMovieDetail';
 import { IMAGE_URL } from '../../shared/const';
 import MovieView from '../../shared/components/movie-view/MovieView';
+import { Image } from 'antd';
 
 const MovieDetail = () => {
   const {id} = useParams()
@@ -33,8 +34,8 @@ const MovieDetail = () => {
       </div>
       <div className='flex flex-wrap'>
         {
-          imagesData?.backdrops?.slice(0, 20)?.map((item: any, inx: number) => (
-            <img loading='lazy'  key={inx} src={IMAGE_URL + item.file_path} width={180} alt="" />
+          imagesData?.backdrops?.slice(0, 20)?.map((item: any, index:number) => (
+            <Image key={index} loading='lazy' src={IMAGE_URL + item.file_path} width={180} alt=''/>
           ))
         }
       </div>
